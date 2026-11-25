@@ -7,3 +7,5 @@
 4. reteg: repositories+teszt user.repository.js + node test parancs
 
 5. reteg: service réteg: utils-> AppError,servie->repo függvény hivások
+
+6. réteg : controller

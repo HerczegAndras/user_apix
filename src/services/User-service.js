@@ -38,13 +38,13 @@ module.exports = {
             if (changes.password.length < 6) throw new AppError('A  jelszó legalább 6 katrakter legyen ', 400);
             changes.password = await bcrypt.hash(changes.password, SALT_ROUND);
         }
-        const user=await userRepository.update(id,changes);
-        if(!user)throw new AppError('A felhasznaló nem található ',404);
+        const user = await userRepository.update(id, changes);
+        if (!user) throw new AppError('A felhasznaló nem található ', 404);
         return user;
     },
 
-    async remove(id){
-        if(!(await userRepository.remove(id))) throw new AppError('Felhasznaló nem található', 404);
+    async remove(id) {
+        if (!(await userRepository.remove(id))) throw new AppError('Felhasznaló nem található', 404);
     },
 
 
