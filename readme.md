@@ -4,3 +4,6 @@
 
 3. réteg : model (User model),db:sync, db:seed
 
+4. reteg: repositories+teszt user.repository.js + node test parancs
+
+5. reteg: service réteg: utils-> AppError,servie->repo függvény hivások
