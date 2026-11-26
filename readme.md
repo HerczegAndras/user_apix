@@ -9,3 +9,9 @@
 5. reteg: service réteg: utils-> AppError,servie->repo függvény hivások
 
 6. réteg : controller
+
+7. réteg: routes,app.js,server.js
+
+8. réteg: hibakezelő mw
+
+9. authenticate
