@@ -1,6 +1,6 @@
 const router = require('express').Router();
 const userController = require('../controllers/user.controller')
-const { authenticate, authorize } = requrie('..mw/auth.mw')
+const { authenticate, authorize } = require('../mw/auth.mw')
 
 router.use(authenticate);
 
