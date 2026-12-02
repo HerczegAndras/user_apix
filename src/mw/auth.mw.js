@@ -13,3 +13,8 @@ function authenticate(req, res, next) {
 
     }
 }
+
+const authorize=(...roles)=>(req,res,next)=>
+    roles.includes(req.user?.role)? next():next(new AppError("nincs jogosultságod",403))
+
+module.exports={authenticate,authorize}
