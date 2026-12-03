@@ -3,8 +3,9 @@ const AppError = require('../utils/AppError');
 
 
 function authenticate(req, res, next) {
-    const [type, token] = (req.header.authorization || '').split(' ')
-    if (type !== 'Bearer' || !token) throw new AppError('Bejelentkezés szükséges',401)
+    const [type, token] = (req.headers.authorization || '').split(' ')
+    console.log([type, token]);
+    if (type !== 'Bearer' || !token) throw new AppError('Bejelentkezés szükséges', 401)
     try {
         req.user = authService.verifyToken(token); // id,rola
         next();
@@ -15,7 +16,7 @@ function authenticate(req, res, next) {
     }
 }
 
-const authorize=(...roles)=>(req,res,next)=>
-    roles.includes(req.user?.role)? next():next(new AppError("nincs jogosultságod",403))
+const authorize = (...roles) => (req, res, next) =>
+    roles.includes(req.user?.role) ? next() : next(new AppError("nincs jogosultságod", 403))
 
-module.exports={authenticate,authorize}
+module.exports = { authenticate, authorize }

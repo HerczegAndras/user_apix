@@ -20,7 +20,7 @@ module.exports={
         const user=await User.create(data);
         return this.findById(user.id);
     },
-    async update(id,date){
+    async update(id,data){
         const [count]=await User.update(data,{where:{id}})
         return count === 0 ? null:this.findById(id)
     },

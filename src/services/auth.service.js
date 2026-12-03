@@ -11,7 +11,7 @@ const signToken = (user) =>
 
 module.exports = {
     async register({ name, email, password }) {
-        const user = await userService.create({ name, email, password, rola: 'user' });
+        const user = await userService.create({ name, email, password, role: 'user' });
         return { user, token: signToken(user) }
     },
 

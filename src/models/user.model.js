@@ -23,11 +23,11 @@ const User=sequelize.define('User',{
         type:DataTypes.STRING(255),
         allowNull:false
     },
-    role:{
-        type:DataTypes.ENUM('User','Admin'),
-        allowNull:false,
-        defaultValue:'User'
-    }
+    // role:{
+    //     type:DataTypes.ENUM('User','Admin'),
+    //     allowNull:false,
+    //     defaultValue:'User'
+    // }
 }, {
         tableName:'users',
         timestamps:true,
